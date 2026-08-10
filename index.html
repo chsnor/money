@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+          <script src="js/budgetform.js" defer></script>
+  </head>
+  <body>
+    <div>
+      <form id="budgetform" method="get">
+        <label for="item" >ชื่อรายการ</label
+        ><input type="text" id="item" required maxlength="50" /><br />
+        <label for="amount" >จำนวนเงิน</label
+        ><input type="number" id="amount" min="0" required /><br />
+        <label for="date" >วันที่</label
+        ><input type="date" id="date" required /><br />
+        <label for="time" >เวลา</label
+        ><input type="time" id="time" required /><br />
+        <select name="type" id="type" required>
+          <option value="">ประเภทรายการ</option>
+          <option value="income">รายรับ</option>
+          <option value="outcome">รายจ่าย</option></select
+        ><br />
+        <input type="submit" value="submit" />
+        <input type="reset" value="reset" />
+      </form>
+      <div>
+        ส่วนที่ใช้แสดงผลรายรับทั้งหมด
+        <ul id="incomelist">
+          <!-- <li>วันที่ พ</li> -->
+        </ul>
+      </div>
+      <div>
+        ส่วนที่ใช้แสดงผลรายจ่ายทั้งหมด
+        <ul id="outcomelist">
+          <!-- <li>วันที่ พ</li> -->
+        </ul>
+        <p id="totalIncome">ยอดรวมรายรับ:</p>
+  </body>
+</html>
