@@ -6,7 +6,7 @@ const outcome = document.querySelector("#outcomelist");
 const total = document.querySelector("#totalIncome");
 income.innerHTML = "";
 outcome.innerHTML = "";
-total.innerHTML = "";
+
 budgetform.addEventListener("submit", function (submit) {
   event.preventDefault();
 
