@@ -1,19 +1,24 @@
 const budgetform = document.querySelector("#budgetform");
-const income = document.querySelector("#incomelist");
-const outcome = document.querySelector("#outcomelist");
-const transactionlist = document.querySelector("#transactionlist")
-const total = document.querySelector("#totalIncome");
-income.innerHTML = '';
-outcome.innerHTML = '';
+const transactionlist = document.querySelector("#transactionlist");
+const totalIncome = document.querySelector("#totalIncome");
 let budgetarray = [];
-function renderbudget(){
-    transactionlist.innerHTML = ""
-    budgetarray.forEach(function (transaction){
-       const listitem = document.createElement('li');
-       listitem.textcontent = `${transaction.amount}`
-       console.log(transaction.amount);
-       
-    })
+function renderbudget() {
+    transactionlist.innerHTML = "";
+    let total = 0;
+    budgetarray.forEach(function (item) {
+        if (item.type === "income") {
+            total += item.amount;
+        }
+        else {
+            total -= item.amount;
+        }
+        const listitem = document.createElement("ul");
+        listitem.textContent = `${item.name} - ${item.amount} บาท (${item.type}) [${item.data} ${item.time}]`;
+        transactionlist.appendChild(listitem);
+    });
+    if (totalIncome) {
+        totalIncome.textContent = total;
+    }
 }
 budgetform.addEventListener("submit", function (submit) {
     submit.preventDefault();
@@ -31,15 +36,8 @@ budgetform.addEventListener("submit", function (submit) {
     };
     budgetarray.push(budgetdata);
     console.log(budgetarray);
-    renderbudget()
+    renderbudget();
+    budgetform.reset();
 });
-
-
-
-
-
-
-
-
 export {};
 //# sourceMappingURL=budgetform.js.map
